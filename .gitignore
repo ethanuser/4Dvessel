@@ -1,0 +1,24 @@
+# OS / editor
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+.venv*/
+
+# Local configuration
+configs/paths.json
+
+# Data and generated outputs (download data separately; regenerate outputs)
+data/
+results_synthetic/
+cluster_data/
+*.npy
+*.npz
+*.mkv
+*.mp4
+
+# LaTeX build artifacts from table scripts
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
