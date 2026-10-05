@@ -1,0 +1,575 @@
+{
+ "_source": "Values as printed in arXiv v1 (Nguyen et al. 2026, arXiv:2604.06671): Table 1, Table S1, Fig. 8, Table S3, and the rigid-translation text. Each entry is [value, decimals printed].",
+ "_notes": {
+  "table1.bulk": "Bulk geometry metrics (CD, CD_norm, P/R/F) differ slightly: the bulk GT file available now has median spacing 0.5857 mm vs 0.5967 mm in the run behind Table 1, and the original file was not found. Bulk ROI metrics match.",
+  "bulk_stress": "Paper quotes the SIGNED stress proxy here (median ~0, P90 0.028); magnitudes are larger (see results.json abs_*)."
+ },
+ "table1": {
+  "bulk": {
+   "cd_mm": [
+    1.881,
+    3
+   ],
+   "cd_norm": [
+    3.152,
+    3
+   ],
+   "delta_cd_rel": [
+    0.085,
+    3
+   ],
+   "disp_err_mm": [
+    0.091,
+    3
+   ],
+   "disp_err_pct": [
+    0.64,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.018,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.535,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.345,
+    3
+   ],
+   "delta_cd_mm": [
+    0.0152,
+    4
+   ],
+   "precision_tau1": [
+    0.919,
+    3
+   ],
+   "recall_tau1": [
+    0.313,
+    3
+   ],
+   "fscore_tau1": [
+    0.467,
+    3
+   ],
+   "precision_tau2": [
+    0.983,
+    3
+   ],
+   "recall_tau2": [
+    0.874,
+    3
+   ],
+   "fscore_tau2": [
+    0.925,
+    3
+   ],
+   "precision_tau3": [
+    0.998,
+    3
+   ],
+   "recall_tau3": [
+    0.981,
+    3
+   ],
+   "fscore_tau3": [
+    0.989,
+    3
+   ]
+  },
+  "1mm": {
+   "cd_mm": [
+    1.815,
+    3
+   ],
+   "cd_norm": [
+    3.041,
+    3
+   ],
+   "delta_cd_rel": [
+    0.139,
+    3
+   ],
+   "disp_err_mm": [
+    0.047,
+    3
+   ],
+   "disp_err_pct": [
+    7.17,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.004,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.465,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.349,
+    3
+   ],
+   "delta_cd_mm": [
+    0.000475,
+    6
+   ],
+   "precision_tau1": [
+    0.97,
+    3
+   ],
+   "recall_tau1": [
+    0.309,
+    3
+   ],
+   "fscore_tau1": [
+    0.468,
+    3
+   ],
+   "precision_tau2": [
+    0.998,
+    3
+   ],
+   "recall_tau2": [
+    0.863,
+    3
+   ],
+   "fscore_tau2": [
+    0.926,
+    3
+   ],
+   "precision_tau3": [
+    0.999,
+    3
+   ],
+   "recall_tau3": [
+    0.981,
+    3
+   ],
+   "fscore_tau3": [
+    0.99,
+    3
+   ]
+  },
+  "2mm": {
+   "cd_mm": [
+    1.752,
+    3
+   ],
+   "cd_norm": [
+    2.937,
+    3
+   ],
+   "delta_cd_rel": [
+    0.1,
+    3
+   ],
+   "disp_err_mm": [
+    0.094,
+    3
+   ],
+   "disp_err_pct": [
+    7.82,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.004,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.474,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.279,
+    3
+   ],
+   "delta_cd_mm": [
+    0.000682,
+    6
+   ],
+   "precision_tau1": [
+    0.967,
+    3
+   ],
+   "recall_tau1": [
+    0.344,
+    3
+   ],
+   "fscore_tau1": [
+    0.507,
+    3
+   ],
+   "precision_tau2": [
+    0.995,
+    3
+   ],
+   "recall_tau2": [
+    0.89,
+    3
+   ],
+   "fscore_tau2": [
+    0.94,
+    3
+   ],
+   "precision_tau3": [
+    0.999,
+    3
+   ],
+   "recall_tau3": [
+    0.991,
+    3
+   ],
+   "fscore_tau3": [
+    0.995,
+    3
+   ]
+  },
+  "3mm": {
+   "cd_mm": [
+    1.738,
+    3
+   ],
+   "cd_norm": [
+    2.912,
+    3
+   ],
+   "delta_cd_rel": [
+    0.114,
+    3
+   ],
+   "disp_err_mm": [
+    0.087,
+    3
+   ],
+   "disp_err_pct": [
+    4.98,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.007,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.462,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.276,
+    3
+   ],
+   "delta_cd_mm": [
+    0.00116,
+    5
+   ],
+   "precision_tau1": [
+    0.964,
+    3
+   ],
+   "recall_tau1": [
+    0.348,
+    3
+   ],
+   "fscore_tau1": [
+    0.512,
+    3
+   ],
+   "precision_tau2": [
+    0.994,
+    3
+   ],
+   "recall_tau2": [
+    0.891,
+    3
+   ],
+   "fscore_tau2": [
+    0.94,
+    3
+   ],
+   "precision_tau3": [
+    0.998,
+    3
+   ],
+   "recall_tau3": [
+    0.989,
+    3
+   ],
+   "fscore_tau3": [
+    0.994,
+    3
+   ]
+  },
+  "4mm": {
+   "cd_mm": [
+    1.745,
+    3
+   ],
+   "cd_norm": [
+    2.924,
+    3
+   ],
+   "delta_cd_rel": [
+    0.1,
+    3
+   ],
+   "disp_err_mm": [
+    0.164,
+    3
+   ],
+   "disp_err_pct": [
+    7.38,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.007,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.465,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.279,
+    3
+   ],
+   "delta_cd_mm": [
+    0.00137,
+    5
+   ],
+   "precision_tau1": [
+    0.972,
+    3
+   ],
+   "recall_tau1": [
+    0.346,
+    3
+   ],
+   "fscore_tau1": [
+    0.51,
+    3
+   ],
+   "precision_tau2": [
+    0.997,
+    3
+   ],
+   "recall_tau2": [
+    0.889,
+    3
+   ],
+   "fscore_tau2": [
+    0.94,
+    3
+   ],
+   "precision_tau3": [
+    0.998,
+    3
+   ],
+   "recall_tau3": [
+    0.99,
+    3
+   ],
+   "fscore_tau3": [
+    0.994,
+    3
+   ]
+  },
+  "5mm": {
+   "cd_mm": [
+    1.714,
+    3
+   ],
+   "cd_norm": [
+    2.872,
+    3
+   ],
+   "delta_cd_rel": [
+    0.105,
+    3
+   ],
+   "disp_err_mm": [
+    0.19,
+    3
+   ],
+   "disp_err_pct": [
+    5.28,
+    2
+   ],
+   "stress_bias_mpa": [
+    0.006,
+    3
+   ],
+   "cd_o2g_mm": [
+    0.465,
+    3
+   ],
+   "cd_g2o_mm": [
+    1.249,
+    3
+   ],
+   "delta_cd_mm": [
+    0.00179,
+    5
+   ],
+   "precision_tau1": [
+    0.968,
+    3
+   ],
+   "recall_tau1": [
+    0.356,
+    3
+   ],
+   "fscore_tau1": [
+    0.521,
+    3
+   ],
+   "precision_tau2": [
+    0.995,
+    3
+   ],
+   "recall_tau2": [
+    0.905,
+    3
+   ],
+   "fscore_tau2": [
+    0.948,
+    3
+   ],
+   "precision_tau3": [
+    0.999,
+    3
+   ],
+   "recall_tau3": [
+    0.993,
+    3
+   ],
+   "fscore_tau3": [
+    0.996,
+    3
+   ]
+  }
+ },
+ "agreement_scf": {
+  "displacement_mm": {
+   "slope": [
+    0.987,
+    3
+   ],
+   "intercept": [
+    -0.112,
+    3
+   ],
+   "r2": [
+    0.992,
+    3
+   ],
+   "bias": [
+    -0.142,
+    3
+   ],
+   "loa_lower": [
+    -0.385,
+    3
+   ],
+   "loa_upper": [
+    0.1,
+    3
+   ]
+  },
+  "stress_mpa": {
+   "slope": [
+    1.068,
+    3
+   ],
+   "intercept": [
+    0.002,
+    3
+   ],
+   "r2": [
+    0.969,
+    3
+   ],
+   "bias": [
+    0.004,
+    3
+   ],
+   "loa_lower": [
+    -0.002,
+    3
+   ],
+   "loa_upper": [
+    0.01,
+    3
+   ]
+  }
+ },
+ "agreement_no_scf": {
+  "displacement_mm": {
+   "slope": [
+    0.986,
+    3
+   ],
+   "intercept": [
+    -0.108,
+    3
+   ],
+   "r2": [
+    0.991,
+    3
+   ],
+   "bias": [
+    -0.14,
+    3
+   ],
+   "loa_lower": [
+    -0.388,
+    3
+   ],
+   "loa_upper": [
+    0.107,
+    3
+   ]
+  },
+  "stress_mpa": {
+   "slope": [
+    1.083,
+    3
+   ],
+   "intercept": [
+    0.008,
+    3
+   ],
+   "r2": [
+    0.964,
+    3
+   ],
+   "bias": [
+    0.01,
+    3
+   ],
+   "loa_lower": [
+    0.003,
+    3
+   ],
+   "loa_upper": [
+    0.016,
+    3
+   ]
+  }
+ },
+ "bulk_stress": {
+  "signed_median": [
+   0.0,
+   3
+  ],
+  "signed_p90": [
+   0.028,
+   3
+  ],
+  "signed_max": [
+   1.898,
+   3
+  ]
+ }
+}

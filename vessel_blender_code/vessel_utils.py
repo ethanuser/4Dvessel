@@ -10,10 +10,17 @@ MAX_STRESS_PA = 0.15e6  # 2 MPa in Pa (default max stress for colorbars)
 MAX_DISPLACEMENT_MM = 5.0  # 5 mm (default max displacement for colorbars)
 
 # Calibration parameters for unit conversion (internal units -> mm)
+# NOTE: this legacy scale (~0.408 mm/unit) is NOT the synthetic-validation scene
+# scale. Use SYNTHETIC_UNIT_TO_MM for the Blender lattice/translate experiments.
 CHESS_SQUARE_LENGTH_M = 0.035
 CALIB_SCALING_FACTOR = 600.0/7.0
-CORRECTION_FACTOR = 1.0 
+CORRECTION_FACTOR = 1.0
 UNIT_TO_MM = (CHESS_SQUARE_LENGTH_M / CALIB_SCALING_FACTOR) * 1000.0 * CORRECTION_FACTOR
+
+# Synthetic-validation scene units -> mm (~14.23 mm/unit), as used for every
+# synthetic number in the paper: chessboard square / calibration scale, times an
+# empirical correction from reconstructed vs. physical board length.
+SYNTHETIC_UNIT_TO_MM = ((6.195 / 100.0) / 8 / 0.667125) * 1000.0 * (6.195 / 5.053)
 
 def calculate_cluster_means(points: np.ndarray, labels: np.ndarray) -> tuple:
     """

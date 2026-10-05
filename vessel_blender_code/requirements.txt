@@ -1,0 +1,7 @@
+# Verified with Python 3.14 for reproduce_synthetic.py (numpy + scipy only).
+# The plotting/interactive scripts additionally need matplotlib, pandas and pyvista.
+numpy==2.4.1
+scipy==1.17.0
+matplotlib==3.10.8
+pandas==3.0.2
+pyvista==0.36.0
