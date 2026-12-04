@@ -153,11 +153,18 @@ def table1_row(gt, recon, regions):
     gt_ts = roi_timeseries(gt_pos[:T], gt_edges, gt_len, regions)
     rc_ts = roi_timeseries(rc_pos[:T], rc_edges, rc_len, regions)
     disp_abs, disp_pct, stress_diff = [], [], []
+    disp_med_abs, disp_med_pct, disp_med_signed, stress_med_abs = [], [], [], []
     for name in gt_ts:
         g, o = max(gt_ts[name]["disp_mean"]), max(rc_ts[name]["disp_mean"])
         disp_abs.append(abs(o - g))
         disp_pct.append(100.0 * abs(o - g) / g if g > 1e-4 else 0.0)
         stress_diff.append(max(rc_ts[name]["stress_median"]) - max(gt_ts[name]["stress_median"]))
+        # Journal version: same max-over-time ROI-median summary as Fig. 8 / Table S2.
+        gm, om = max(gt_ts[name]["disp_median"]), max(rc_ts[name]["disp_median"])
+        disp_med_abs.append(abs(om - gm))
+        disp_med_signed.append(om - gm)
+        disp_med_pct.append(100.0 * abs(om - gm) / gm if gm > 1e-4 else 0.0)
+        stress_med_abs.append(abs(stress_diff[-1]))
 
     return {
         "cd_o2g_mm": o2g, "cd_g2o_mm": g2o, "cd_mm": o2g + g2o,
@@ -166,6 +173,8 @@ def table1_row(gt, recon, regions):
         **{f"{k}_tau{int(t)}": v for t, prf in overlap.items() for k, v in zip(("precision", "recall", "fscore"), prf)},
         "disp_err_mm": np.mean(disp_abs), "disp_err_pct": np.mean(disp_pct),
         "stress_bias_mpa": np.mean(stress_diff) / 1e6,
+        "disp_mae_median_mm": np.mean(disp_med_abs), "disp_bias_median_mm": np.mean(disp_med_signed),
+        "disp_mape_median_pct": np.mean(disp_med_pct), "stress_mae_mpa": np.mean(stress_med_abs) / 1e6,
     }
 
 
@@ -292,12 +301,17 @@ def main():
     print("ROI peak tables and agreement (SCF / no SCF) ...")
     roi_scf = peak_roi_table(gt_pull, recon["pull_scf_B"], regions)
     roi_noscf = peak_roi_table(gt_pull, recon["pull_no_scf"], regions)
+    roi_A = peak_roi_table(gt_pull, recon["pull_scf_A"], regions)
     results["agreement_scf"] = agreement_block(roi_scf)
     results["agreement_no_scf"] = agreement_block(roi_noscf)
+    # Clean SCF ablation: pull_scf_A has the same clusters and centroids as pull_scf_B
+    # but no spatial-coherence pass (pull_scf_B ~= SCF(pull_scf_A)).
+    results["agreement_setA"] = agreement_block(roi_A)
+    results["table1_no_scf"] = {f"{p}mm": table1_row(gt_pull[p], recon["pull_no_scf"][p], regions) for p in PULLS_MM}
     results["bulk_stress"] = bulk_stress_stats(recon_bulk)
 
     (out / "results.json").write_text(json.dumps(to_builtin(results), indent=2))
-    for name, rows in (("roi_peaks_scf.csv", roi_scf), ("roi_peaks_no_scf.csv", roi_noscf)):
+    for name, rows in (("roi_peaks_scf.csv", roi_scf), ("roi_peaks_no_scf.csv", roi_noscf), ("roi_peaks_setA.csv", roi_A)):
         with open(out / name, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()

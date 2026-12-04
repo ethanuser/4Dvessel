@@ -29,7 +29,7 @@ The checklist below tracks remaining work before the `v1.0.0` archival release.
 
 ### Highest priority before release
 - [ ] Add or verify the repository `LICENSE` file.
-- [ ] Add a Zenodo software DOI after the GitHub release is archived.
+- [x] Add a Zenodo software DOI after the GitHub release is archived. (Concept DOI 10.5281/zenodo.20019802; v1.0.0 is 10.5281/zenodo.20019803.)
 - [ ] Add a separate Zenodo data/video DOI for supplementary videos S1-S11.
 - [ ] Replace Google Drive-only supplementary video references with Zenodo DOI links once available.
 - [ ] Confirm that no private/local paths, credentials, or machine-specific files are committed.

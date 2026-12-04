@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata from this file."
 title: "4Dvessel: 4D Vessel Reconstruction and Stress Analysis Pipeline"
 type: software
-version: "1.0.0"
+version: "1.1.0"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.20019802"
 repository-code: "https://github.com/ethanuser/4Dvessel"
 url: "https://github.com/ethanuser/4Dvessel"
 authors:

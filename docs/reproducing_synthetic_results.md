@@ -10,7 +10,7 @@ python vessel_blender_code/reproduce_synthetic.py --data-root data/synthetic --o
 ```
 
 It writes `results.json`, the per-ROI peak tables used for the agreement analysis
-(`roi_peaks_scf.csv`, `roi_peaks_no_scf.csv`), and `comparison.md`. That last file
+(`roi_peaks_scf.csv`, `roi_peaks_setA.csv`, `roi_peaks_no_scf.csv`), and `comparison.md`. That last file
 compares each value with arXiv v1 (`expected_arxiv_v1.json`) at the precision the paper
 printed. A reference run is checked in under `vessel_blender_code/reference_results/`.
 
@@ -64,6 +64,22 @@ Total about 520 MB. The `n mm` pulls correspond to Blender lattice strengths
 by at most 0.08 mm, and `pull_scf_B` matches one additional spatial-coherence pass
 (α = 0.1, κ = 2.5) applied to `pull_scf_A`. A future version should use one export
 throughout.
+
+## Which export produces which result in the revised manuscript
+
+The revised manuscript (after arXiv v1) uses one export throughout.
+
+| Result | Reconstruction export | Key in `results.json` |
+|---|---|---|
+| Table 1, Table S1 (pull rows) | `pull_scf_B` | `table1_setB` (regional errors: `disp_mae_median_mm`, `disp_mape_median_pct`, `stress_mae_mpa`) |
+| Fig. 8 agreement, Table S2, Table S3 (with SCF) | `pull_scf_B` | `agreement_scf`, `roi_peaks_scf.csv` |
+| Table S3 (without SCF), Fig. S1 | `pull_scf_A` | `agreement_setA`, `roi_peaks_setA.csv` |
+| Table 1 Bulk row, rigid-translation statistics | `translate` | `table1`, `bulk_stress` |
+
+The SCF ablation compares `pull_scf_A` with `pull_scf_B`, which share clusters and
+edges and differ only by the spatial-coherence pass. `pull_no_scf` is a separate,
+noisier export and is no longer used as the no-SCF control; `table1_no_scf` and
+`agreement_no_scf` are kept for comparison with arXiv v1.
 
 ## Known differences from the text of arXiv v1
 
