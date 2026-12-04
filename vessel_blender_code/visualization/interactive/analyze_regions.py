@@ -12,6 +12,8 @@ Outputs:
     - region_analysis_[raw_]disp_median.csv
     - region_analysis_[raw_]stress_average.csv
     - region_analysis_[raw_]stress_median.csv
+
+To reproduce the paper's numbers end to end, prefer ../../reproduce_synthetic.py.
 """
 
 import sys
@@ -33,8 +35,8 @@ import vessel_utils as vu
 # Flag to toggle between Raw GT and Clustered GT
 USE_RAW_GT = True
 
-# Use the centralized UNIT_TO_MM from vessel_utils
-UNIT_TO_MM = vu.UNIT_TO_MM
+# Synthetic scene scale (the legacy vu.UNIT_TO_MM made displacements ~35x too small)
+UNIT_TO_MM = vu.SYNTHETIC_UNIT_TO_MM
 YOUNG_MODULUS_SILICON = vu.YOUNG_MODULUS_SILICON
 
 # Meshing parameters for Raw GT
@@ -59,7 +61,8 @@ GT_NPY_FILES = [
 
 # Ours Paths (Clustered .npy)
 OURS_NPY_FILES = [
-    f"cluster_data/lattice_strength_processed4/cluster_export_lattice_strength_{c}.npy"
+    f"cluster_data/synthetic_pull_scf/cluster_export_lattice_strength_{c}.npy"
+    # f"cluster_data/synthetic_pull_no_scf/cluster_export_lattice_strength_{c}.npy"
     for c in COND_LABELS
 ]
 
